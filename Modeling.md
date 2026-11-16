@@ -20,8 +20,9 @@ A design is made of **bodies** in **components**. The root component is the desi
 
   ![Sketching basics](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/sketch_basics.gif)
 
-- **Dimension** works out from the selection what to measure (length, distance, radius, angle). Every size field takes
-  formulas and parameter names.
+- **Dimension** works out from the selection what to measure (length, distance, radius, angle). Place it, and a field
+  opens right on the dimension: type the value, **Enter** applies, **Esc** keeps the old one, **Tab** applies and jumps
+  to the next dimension of the sketch. Every size field takes formulas and parameter names.
 
   ![Dimension](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/sketch_dimension.gif)
 
@@ -174,6 +175,9 @@ again, which is handy for imported STEP parts that have no history.
 ## Timeline
 
 - At the bottom center, one entry per step; double-click to open it again.
+- **What depends on it:** hold the mouse over a step and the steps that depend on it light up; the tooltip names them.
+- **Delete with a preview:** if something else depends on what you delete, MyCAD asks first and lists it: bodies that
+  go along, sketches that lose their face (they stay in place, with a warning), steps that lose their input.
 - **Roll back:** the arrows, or a click, move the marker back; later steps rest until you move forward again.
 - **Reorder:** drag an entry. If it needs another step, MyCAD says which.
 - **Groups:** Ctrl+click several entries, right-click → **Group Selected Steps**. Groups fold into a chip, and can be
