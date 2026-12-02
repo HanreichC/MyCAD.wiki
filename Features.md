@@ -80,7 +80,7 @@ or search for it with Ctrl+K).
 ## Solids
 
 **Create:** Extrude · Revolve · Sweep · Loft · Rib · Web · Emboss · Box · Cylinder · Sphere · Torus · Coil ·
-**Standard Part** · **Gear** · **Hinge** · **Snap Hook** · **Snap Recess** · Hole · **Screw Here** · Thread · Pattern ·
+**Standard Part** · **Gear** · **Gears** · **Hinge** · **Snap Hook** · **Snap Recess** · Hole · **Screw Here** · Thread · Pattern ·
 Mirror · **Photo to Sketch** · **Code Step**
 
 **Modify:** Press Pull · **Fit** · **Remove Face** · Replace Face · Split Face · Fillet · Chamfer · Shell · Draft ·
@@ -103,6 +103,9 @@ Worth knowing:
 - **Hole by click:** snaps to the middle of the face or the centre of a round face, otherwise to 0.5 mm, and is
   dimensioned to the two nearest edges; more clicks while the panel is open add more holes, the same edge distance
   snaps and binds them into a row.
+- **Gridfinity Bin from Photo** (CREATE): tools photographed on paper (several at once) become a Gridfinity bin with a
+  pocket, play and a finger notch for each; 42 mm grid, 7 mm units, standard stepped feet, optional magnet holes;
+  sizes in a note.
 - **Photo to Sketch** (Import a PNG or JPG, or Ctrl+K): a flat part photographed on plain paper becomes a sketch to
   scale, outline and holes (round ones as circles). On a whole A4 sheet the photo may be taken at an angle: it is
   straightened and needs no input; on grid paper the squares set the scale, otherwise you type its real width.
@@ -142,7 +145,7 @@ Worth knowing:
 
   ![Standard Part](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_StandardPart.gif)
 
-- **Parts List** counts every standard part (copies from Pattern and Mirror too) and copies it as a table.
+- **Parts List** counts every standard part (copies from Pattern and Mirror too) and every GT2 belt with its length, and copies it as a table.
 
   ![Parts List](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_PartsList.gif)
 
@@ -150,6 +153,24 @@ Worth knowing:
   your printer profile, profile shift for small gears.
 
   ![Gear](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_Gear.gif)
+
+- **Gears:** a gear kit like building bricks. Drag gears from the panel into the view (or click them), grab one in the
+  middle to push it around: near a gear with the same module it snaps in, tooth in gap, and shows the ratio. Dropped
+  on the middle of another it sits on the same axle and turns with it. Grab a gear at the rim to turn it and the whole
+  train turns along; Turn with a speed shows the rpm and direction of every gear. A loop that turns against itself
+  (three gears in a triangle) jams and says so. Every gear is a real part in its own component. Gears from Gear or a
+  Code Step couple the same way when they sit at the right distance. Type a ratio like 1:3.5 and the gears that hit it
+  lie there, snapped in (two stages past 1 : 6, or on a given centre distance with profile shift). Racks and ring
+  gears are bricks too: push a rack on its toothed side and its gear turns, a gear in a ring turns the same way. Teeth
+  can be straight, helical or chevron (herringbone); snapping sets the hand: opposite between two gears, the same for a
+  ring or rack. GT2 pulleys get a belt to the previous one; dragging snaps the distance to whole belt teeth and the
+  panel names the belt to order. Planet lays a planetary gearbox for the ratio (sun, planets, held ring, carrier with
+  pins); turning the sun makes the planets travel round with the carrier, Hold fixes or frees a part, and in chevron it
+  is a gear bearing that prints in one piece. Bevel lays a right-angle pair (1 : 1 up to 1 : 1.25), Worm a worm and its
+  wheel (a single-start worm locks itself: the wheel cannot turn it back), Cycloid a pin ring and its disc (turn the
+  disc at its rim: it circles round and turns back 1 : pins − 1). With a
+  torque at the drive every gear shows speed and torque; the panel names the play at the output, and before it turns
+  MyCAD checks the real bodies over one tooth for teeth that collide.
 
 - **Hinge:** prints in one piece, flat on the bed, and moves right away; the play comes from your Printer Test.
 
@@ -201,6 +222,14 @@ Worth knowing:
 - **Configurations in the note:** `Size: S | M | L`, values one per size (`Width = 40 mm | 60 mm | 80 mm`); the sizes
   are buttons on the note and switch the part with one click.
 - **Notes calculate:** `120 / 4 =` gives `30`, with units (`10 mm + 1 in = 35.40 mm`) and parameter names.
+- **Rules in the note:** `Rule: Wall >= 1.6 mm`, `fits in 180 x 180 x 100`, `only M3, M4`, `Mass <= 120 g`,
+  `Filament <= 50 g`, `Print time <= 2 h`, `Hole >= 3 mm`, `Overhang <= 50°`, `stands up to 15°` (German too:
+  `Regel: Wand ≥ 1,6 mm`). Checked after every change, `→ ok` or `⚠` with what doesn't fit; *Why is this red?* lists them.
+- **Goals in the note:** `Goal: Mass = 80 g by Wall` (`Ziel: Masse = 80 g mit Wand`) finds the value of a parameter
+  so mass, filament, print time, volume, height, width, depth or tip angle hit the target, and writes it into the
+  parameter line.
+- **Does it tip over?** in Ctrl+K: stands or not, and how far it can lean, from the center of mass and what it
+  stands on.
 
   ![Note](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_Note.gif)
 
@@ -253,6 +282,16 @@ Worth knowing:
 
 - **Threads for printing:** the play is added automatically, with a warning when the pitch is too fine.
 - **Export** as 3MF (colors, per face too, names), STL, STEP (with colors), DXF (sketches); resolution coarse/normal/fine.
+- **Print time and grams** below the browser (≈ 2 h 14 min · 38 g), following every change; hovering a timeline step
+  shows what it costs to print. Filament and infill in Settings › 3D Printing, Match Your Slicer… scales it to your
+  slicer once.
+- **Measure the Print** (PRINT): type or send from a USB caliper the diameters you measure on the printed part (same
+  IDs as the workshop sheet). MyCAD fits a line through holes and shafts and draws print fits, printable threads and
+  heat-set insert holes so they come out true; ISO fits stay as they are.
+- **Workshop Sheet** (FILE): one sheet per body as PDF or DXF, three views with hidden edges, an isometric view, the
+  main dimensions, a table of every hole with its position, thread, counterbore and fit (from the Hole, Screw Here,
+  Thread and Fit steps), gear data with the span over k teeth for gears, and a title block with name, material, mass,
+  date and version. A4 or A3, standard scale.
 
   ![Export](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_Export.gif)
 
