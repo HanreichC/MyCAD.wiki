@@ -80,7 +80,7 @@ or search for it with Ctrl+K).
 ## Solids
 
 **Create:** Extrude · Revolve · Sweep · Loft · Rib · Web · Emboss · Box · Cylinder · Sphere · Torus · Coil ·
-**Standard Part** · **Gear** · **Gears** · **Hinge** · **Snap Hook** · **Snap Recess** · Hole · **Screw Here** · Thread · Pattern ·
+**Standard Part** · **Gear** · **Gears** · **Hinge** · **Living Hinge** · **Flexure** · **Snap Hook** · **Snap Recess** · **Kerf Bend** · Hole · **Screw Here** · Thread · Pattern ·
 Mirror · **Photo to Sketch** · **Code Step**
 
 **Modify:** Press Pull · **Fit** · **Remove Face** · Replace Face · Split Face · Fillet · Chamfer · Shell · Draft ·
@@ -88,7 +88,7 @@ Combine · Split Body · Move · Align · Scale
 
 **Construct:** Offset Plane · Plane at Angle · Midplane · Plane · Axis · Point
 
-**Inspect:** Measure · Section Analysis · **Check References**
+**Inspect:** Measure · **Size Comparison** · Section Analysis · **Check References**
 
 **Print:** **Print View** · Suggest Orientation · Choose Bottom Face · Split for Printing · Fit · **Printer Test** ·
 Export · Print
@@ -181,6 +181,12 @@ Worth knowing:
 
   ![Snap Hook](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_SnapHook.gif)
 
+- **Living Hinge** (a thin film between two leaves, folds up to 180°) and **Flexure** (an upright blade between two
+  blocks, swings a few degrees without a pin): both check the strain for the filament in Settings › 3D Printing and
+  offer a bend length that holds.
+- **Kerf Bend** for the laser: rows of slits through a plate, centred on the face you pick, as long as the outer arc
+  of the bend (angle × (inner radius + plate thickness)).
+
 - **Code Step:** a timeline step from a few lines of Python (`box`, `cylinder`, `union`, `cut` …), sizes from your notes.
   Code never runs by itself: you read it and click **Run**.
 
@@ -230,6 +236,8 @@ Worth knowing:
   parameter line.
 - **Does it tip over?** in Ctrl+K: stands or not, and how far it can lean, from the center of mass and what it
   stands on.
+- **Variants:** a parameter (or the sizes of a configuration) in 4–6 steps side by side, each a picture with print
+  time, grams, mass and the Print View check; click one to take it. Ctrl+K `Variants of Wall 1 to 3`.
 
   ![Note](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_Note.gif)
 
@@ -253,6 +261,16 @@ Worth knowing:
 
 - **Print View:** overhangs (hatched red), faces on the bed (dotted green), walls that are too thin (cross-hatched
   yellow); **Choose Bottom Face** sets the print direction. Overhang angle and minimum wall in Settings.
+- **CNC milling:** switch the legend to **CNC** for the Milling View (3-axis from above): out of reach (hatched red),
+  narrower than the tool (cross-hatched yellow), deeper than it cuts (striped purple), sharp inner corners (orange
+  lines). **Round** or **Add Dogbones** fixes the corners; tool diameter and cutting depth in Settings › CNC Milling.
+- **Laser cutting:** switch the legend to **Laser** for the Laser View: the outline the laser cuts (dotted green), bodies
+  that are not one flat plate (hatched red), plates counted by thickness. **Finger Joints** (MODIFY) interlocks the
+  walls of a box, **Slice for Laser** (MODIFY) cuts a body into stacked layers or interlocked slices, **Export for
+  Laser** (FILE, PRINT) lays the plates flat on the sheet as DXF, widened by half the kerf.
+- **Resin printing:** switch the legend to **Resin** for the Resin View: closed hollows (striped purple, seen through
+  the body), overhangs, walls thinner than the resin limit. **Add Drain Holes** drills two holes from each hollow down
+  through the bottom; wall limit and hole diameter in Settings › Resin Printing.
 
   ![Print View](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_PrintView.gif)
 
@@ -329,6 +347,8 @@ Worth knowing:
 
   ![Measure](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_Measure.gif)
 
+- **Size Comparison** (next to Measure): a hand, an AA battery, a phone, a 1 euro coin, a credit card or a folding
+  rule at real size next to the model, only in the view (not exported, not in the parts list).
 - **Appearance** sets the matching **physical material** (density) too; your own choice stays.
 - **Section Analysis**, **Print View**.
 
