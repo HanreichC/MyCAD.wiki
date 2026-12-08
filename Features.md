@@ -81,7 +81,7 @@ or search for it with Ctrl+K).
 
 **Create:** Extrude · Revolve · Sweep · Loft · Rib · Web · Emboss · Box · Cylinder · Sphere · Torus · Coil ·
 **Standard Part** · **Gear** · **Gears** · **Hinge** · **Living Hinge** · **Flexure** · **Snap Hook** · **Snap Recess** · **Kerf Bend** · Hole · **Screw Here** · Thread · Pattern ·
-Mirror · **Photo to Sketch** · **Code Step**
+Mirror · **Stamp** · **Photo to Sketch** · **Code Step**
 
 **Modify:** Press Pull · **Fit** · **Remove Face** · Replace Face · Split Face · Fillet · Chamfer · Shell · Draft ·
 Combine · Split Body · Move · Align · Scale
@@ -109,6 +109,10 @@ Worth knowing:
 - **Photo to Sketch** (Import a PNG or JPG, or Ctrl+K): a flat part photographed on plain paper becomes a sketch to
   scale, outline and holes (round ones as circles). On a whole A4 sheet the photo may be taken at an angle: it is
   straightened and needs no input; on grid paper the squares set the scale, otherwise you type its real width.
+- **Connect Phone** (FILE): a QR code opens a small page on the phone, only in your own Wi-Fi and only with the
+  one-time key in the code. **Take Photo** sends the photo straight into Photo to Sketch; **Place on the Table** stands
+  the design at 1:1 in AR (iPhone: AR Quick Look, Android: Scene Viewer), always as it is right now. Closing the
+  window ends the connection and deletes the photos.
 - **Check References** (Ctrl+K, or the menu of a step with a warning): every uncertain reference in one list.
 - **Web** from lines, arcs and splines from wall to wall; a circle becomes a ring wall on the floor (e.g. around a
   screw post).
@@ -135,6 +139,7 @@ Worth knowing:
   ![Pattern](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_Pattern.gif)
 
 - **Mirror, Pattern, Move** work with any plane, face, edge or axis.
+- **Stamp**: save a timeline group (a screw boss with its fillet, a vent grille) as a stamp, then click any flat face, also in another design, to put it there as ordinary steps in a new group.
 
   ![Mirror](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_Mirror.gif)
 
@@ -254,6 +259,9 @@ Worth knowing:
 - **Convert to Sketch:** strokes become a real sketch; a written `Ø12` next to a circle becomes its dimension.
 - **Red Pen:** write corrections right on the model, such as `R2`, `C2`, `2×45°`, `+5`, `−5`, `M5`, `Ø8`, `H7`,
   `print`, `3×`, a size, `remove`, or a line through a face. Each one becomes a card with Show, Apply and Discard.
+- **Send for Review** (FILE): one HTML file with the model and a viewer for any browser, offline, no MyCAD needed.
+  Turn, measure, write with the red pen, pin notes to faces, save into the same file. Dragged back into MyCAD, the
+  ink becomes a red pen scribble and every note a card at its face; notes that are no correction stay as text cards.
 
   ![Red Pen](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_RedPen.gif)
 
@@ -310,6 +318,10 @@ Worth knowing:
   main dimensions, a table of every hole with its position, thread, counterbore and fit (from the Hole, Screw Here,
   Thread and Fit steps), gear data with the span over k teeth for gears, and a title block with name, material, mass,
   date and version. A4 or A3, standard scale.
+- **Publish Package** (FILE): one folder and ZIP next to the design for Printables or MakerWorld: a 3MF per part in
+  print direction, cover pictures in studio light (light and dark, 1600 × 1200), an exploded view and one picture per
+  assembly step from components and joints, and a README with print time and grams per part, standard parts to buy and
+  the assembly order. Each configuration option gets its own subfolder with its 3MFs.
 
   ![Export](https://raw.githubusercontent.com/HanreichC/MyCAD/main/src/Gui/Shell/help/images/Design_Export.gif)
 
@@ -337,6 +349,9 @@ Worth knowing:
 
 - **Chains:** a part joined to a moving part moves along.
 - **Closed loops** (a four-bar linkage, say) solved together; the first joint drives, the others follow.
+- **Build Linkage:** a sketch of lines (links) meeting at pivots, the frame fixed, becomes printable links with pins,
+  caps and play, one layer per link, with the joints; the shortest link at the frame is the crank. **Trace Path** (in the
+  sketch) draws the paths of the pivots as construction curves.
 - **Animate** with **collision** reporting.
 
 ## Inspect
